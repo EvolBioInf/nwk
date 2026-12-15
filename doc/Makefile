@@ -17,8 +17,8 @@ $(NAME).tex: ../$(NAME).org
 $(NAME)_test.tex: ../$(NAME)_test.org
 	bash ../scripts/org2nw ../$(NAME)_test.org  | awk -f ../scripts/preWeave.awk | noweave -n -x | sed 's/_test/\\_test/' > $(NAME)_test.tex
 publish: $(NAME)Doc.pdf
-	if [ -d ~/WinHome/ownCloud/ ]; then \
-		cp $(NAME)Doc.pdf ~/WinHome/ownCloud/docs/; \
+	if [ -d ~/WinHome/Nextcloud/ ]; then \
+		cp $(NAME)Doc.pdf ~/WinHome/Nextcloud/docs/; \
 	fi
 clean:
 	rm -f $(NAME).tex $(NAME)_test.tex *.pdf *.aux *.bbl *.blg *.dvi *.log *.toc date.txt version.txt
